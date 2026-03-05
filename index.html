@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventário Judicial e Extrajudicial | Jacob Ribeiro e Gaglianone Advogados</title>
+    <meta name="description" content="Assessoria especializada em inventário judicial e extrajudicial no Rio de Janeiro. Regularize o patrimônio, evite multas e proteja sua família.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --marrom: #5C4033;
+            --marrom-medio: #6B4E3D;
+            --marrom-claro: #8B7355;
+            --bege: #C9B896;
+            --creme: #F9F7F4;
+            --dourado: #B8A07A;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--creme);
+            color: #2C1810;
+            line-height: 1.7;
+        }
+        
+        h1, h2, h3, h4, .font-serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .text-marrom { color: var(--marrom); }
+        .text-marrom-medio { color: var(--marrom-medio); }
+        .text-marrom-claro { color: var(--marrom-claro); }
+        .text-dourado { color: var(--dourado); }
+        .bg-marrom { background-color: var(--marrom); }
+        .bg-marrom-medio { background-color: var(--marrom-medio); }
+        .bg-creme { background-color: var(--creme); }
+        .border-dourado { border-color: var(--dourado); }
+        .border-marrom { border-color: var(--marrom); }
+        
+        .linha-dourada {
+            width: 80px;
+            height: 2px;
+            background: var(--dourado);
+        }
+        
+        .check-item::before {
+            content: '✔';
+            color: var(--marrom);
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        
+        .logo-sigla {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, var(--marrom) 0%, #4A3428 100%);
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .logo-sigla::before {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            border: 1px solid rgba(201, 184, 150, 0.4);
+            border-radius: 1px;
+        }
+        
+        .logo-sigla span {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--bege);
+            letter-spacing: 2px;
+        }
+
+        .destaque-tributario {
+            background: linear-gradient(135deg, var(--marrom) 0%, #4A3428 100%);
+            border-left: 4px solid var(--dourado);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-stone-200 sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <div class="logo-sigla">
+                    <span>JRG</span>
+                </div>
+                <div>
+                    <div class="font-serif text-lg text-marrom tracking-wide">Jacob Ribeiro <em class="text-dourado not-italic">e</em> Gaglianone</div>
+                    <div class="text-[10px] text-marrom-claro tracking-[0.2em] uppercase">Advogados Associados</div>
+                </div>
+            </div>
+            <a href="https://wa.me/5521984892063" target="_blank" class="hidden md:flex items-center gap-2 px-5 py-2.5 bg-green-600 text-white rounded text-sm font-medium hover:bg-green-700 transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                (21) 98489-2063
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="py-16 md:py-24 bg-white">
+        <div class="max-w-3xl mx-auto px-6 text-center">
+            <p class="text-marrom-claro text-sm tracking-widest uppercase mb-6">Direito das Sucessões</p>
+            <h1 class="text-4xl md:text-5xl font-serif text-marrom mb-6 leading-tight">
+                Inventário <em class="text-marrom-claro">Judicial</em> <br>
+                e <em class="text-marrom-claro">Extrajudicial</em>
+            </h1>
+            <div class="linha-dourada mx-auto mb-8"></div>
+            <p class="text-xl text-marrom-medio font-medium mb-4">
+                Regularize o patrimônio, evite multas e proteja sua família.
+            </p>
+            <p class="text-stone-600 leading-relaxed">
+                A perda de um familiar já é um momento sensível. Transformar isso em um problema jurídico, 
+                fiscal e patrimonial é algo que pode — e deve — ser evitado com orientação técnica adequada.
+            </p>
+        </div>
+    </section>
+
+    <!-- O que é -->
+    <section class="py-16 bg-creme">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="bg-white rounded-lg p-8 md:p-12 shadow-sm border-t-4 border-marrom">
+                <h2 class="text-3xl font-serif text-marrom mb-6">O que é o inventário?</h2>
+                <p class="text-stone-700 mb-6 leading-relaxed">
+                    O <strong>inventário</strong> é o procedimento obrigatório para formalizar a transferência 
+                    de bens, direitos e obrigações deixados por uma pessoa falecida aos seus herdeiros.
+                </p>
+                
+                <div class="bg-red-50 border-l-4 border-red-400 rounded-r-lg p-6 mb-8">
+                    <h3 class="text-red-800 font-semibold mb-3 text-sm uppercase tracking-wide">Sem inventário:</h3>
+                    <ul class="space-y-2 text-red-700 text-sm">
+                        <li>• Não é possível vender imóveis;</li>
+                        <li>• Não é possível movimentar integralmente valores bloqueados;</li>
+                        <li>• Não é possível regularizar empresas;</li>
+                        <li>• O patrimônio permanece juridicamente indisponível.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-marrom/5 border-l-4 border-marrom rounded-r-lg p-6">
+                    <p class="text-marrom font-semibold">
+                        E pior: há <strong>prazo legal e multa por atraso</strong>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quem é obrigado -->
+    <section class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="text-3xl font-serif text-marrom mb-8 text-center">Quem é obrigado a fazer o inventário?</h2>
+            
+            <p class="text-stone-700 text-center mb-10 max-w-2xl mx-auto">
+                Todos os herdeiros e sucessores do falecido. O procedimento é indispensável quando existem:
+            </p>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-10">
+                <div class="bg-creme rounded-lg p-6 text-center">
+                    <div class="text-2xl mb-2">🏠</div>
+                    <p class="text-sm font-medium text-marrom">Imóveis</p>
+                </div>
+                <div class="bg-creme rounded-lg p-6 text-center">
+                    <div class="text-2xl mb-2">🚗</div>
+                    <p class="text-sm font-medium text-marrom">Veículos</p>
+                </div>
+                <div class="bg-creme rounded-lg p-6 text-center">
+                    <div class="text-2xl mb-2">🏢</div>
+                    <p class="text-sm font-medium text-marrom">Participações societárias</p>
+                </div>
+                <div class="bg-creme rounded-lg p-6 text-center">
+                    <div class="text-2xl mb-2">💰</div>
+                    <p class="text-sm font-medium text-marrom">Aplicações financeiras</p>
+                </div>
+                <div class="bg-creme rounded-lg p-6 text-center">
+                    <div class="text-2xl mb-2">📝</div>
+                    <p class="text-sm font-medium text-marrom">Direitos creditórios</p>
+                </div>
+                <div class="bg-creme rounded-lg p-6 text-center">
+                    <div class="text-2xl mb-2">🏭</div>
+                    <p class="text-sm font-medium text-marrom">Empresas</p>
+                </div>
+            </div>
+
+            <div class="bg-marrom/5 rounded-lg p-6 text-center">
+                <p class="text-stone-700 text-sm">
+                    Mesmo quando há apenas um único herdeiro, o inventário é obrigatório 
+                    para regularizar a titularidade dos bens.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prazo -->
+    <section class="py-16 bg-marrom text-white">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="text-3xl font-serif mb-8 text-center">Qual é o prazo?</h2>
+            
+            <div class="bg-white/10 rounded-lg p-8 mb-8 text-center">
+                <p class="text-dourado text-sm uppercase tracking-widest mb-2">Prazo Legal</p>
+                <p class="text-4xl font-serif mb-2">60 dias</p>
+                <p class="text-white/80 text-sm">a contar da data do falecimento</p>
+            </div>
+
+            <h3 class="text-xl font-serif mb-6 text-dourado">O atraso pode gerar:</h3>
+            
+            <div class="grid md:grid-cols-2 gap-4 mb-8">
+                <div class="bg-white/10 rounded-lg p-5">
+                    <p class="text-white/90 text-sm"><strong>Multa sobre o ITCMD</strong> (imposto causa mortis), que pode chegar a 10% ou 20%, a depender da legislação estadual;</p>
+                </div>
+                <div class="bg-white/10 rounded-lg p-5">
+                    <p class="text-white/90 text-sm"><strong>Juros</strong> sobre o valor do imposto devido;</p>
+                </div>
+                <div class="bg-white/10 rounded-lg p-5">
+                    <p class="text-white/90 text-sm"><strong>Complicações fiscais</strong> e burocráticas;</p>
+                </div>
+                <div class="bg-white/10 rounded-lg p-5">
+                    <p class="text-white/90 text-sm"><strong>Risco de bloqueios</strong> e entraves patrimoniais.</p>
+                </div>
+            </div>
+
+            <div class="bg-dourado/20 border border-dourado/30 rounded-lg p-6 text-center">
+                <p class="text-white text-sm">
+                    <strong>No Rio de Janeiro</strong>, a multa é aplicada sobre o imposto devido 
+                    quando o prazo não é observado.
+                </p>
+            </div>
+
+            <p class="text-white/80 text-center mt-8 text-sm italic">
+                Ou seja: além da dor emocional, a família pode assumir um custo financeiro 
+                desnecessário por falta de orientação adequada.
+            </p>
+        </div>
+    </section>
+
+    <!-- Diferenças -->
+    <section class="py-16 bg-creme">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="text-3xl font-serif text-marrom mb-4 text-center">Inventário Judicial ou Extrajudicial?</h2>
+            <p class="text-stone-600 text-center mb-12">Qual a diferença?</p>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Extrajudicial -->
+                <div class="bg-white rounded-lg p-8 shadow-sm">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-green-700 text-xl">✔</div>
+                        <h3 class="text-2xl font-serif text-marrom">Inventário Extrajudicial</h3>
+                    </div>
+                    <p class="text-stone-600 mb-6 text-sm">Realizado diretamente em <strong>Cartório</strong>, por escritura pública.</p>
+                    
+                    <div class="mb-6">
+                        <h4 class="text-xs font-semibold text-marrom uppercase tracking-wide mb-3">Requisitos:</h4>
+                        <ul class="space-y-2 text-sm text-stone-600">
+                            <li>• Todos os herdeiros maiores e capazes;</li>
+                            <li>• Consenso entre as partes;</li>
+                            <li>• Ausência de testamento válido (salvo autorização judicial);</li>
+                            <li>• <strong>Assistência obrigatória de advogado.</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-green-50 rounded-lg p-5">
+                        <h4 class="text-xs font-semibold text-green-800 uppercase tracking-wide mb-3">Vantagens:</h4>
+                        <ul class="space-y-2 text-sm text-green-700">
+                            <li>• Mais rápido;</li>
+                            <li>• Menos burocrático;</li>
+                            <li>• Maior previsibilidade de prazo;</li>
+                            <li>• Redução de desgaste familiar.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Judicial -->
+                <div class="bg-white rounded-lg p-8 shadow-sm">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-marrom/10 rounded-full flex items-center justify-center text-marrom text-xl">⚖</div>
+                        <h3 class="text-2xl font-serif text-marrom">Inventário Judicial</h3>
+                    </div>
+                    <p class="text-stone-600 mb-6 text-sm">Necessário quando há impedimentos para o procedimento extrajudicial.</p>
+                    
+                    <div class="bg-marrom/5 rounded-lg p-5">
+                        <h4 class="text-xs font-semibold text-marrom uppercase tracking-wide mb-3">Necessário quando:</h4>
+                        <ul class="space-y-2 text-sm text-stone-600">
+                            <li>• Há herdeiro menor ou incapaz;</li>
+                            <li>• Existe conflito entre herdeiros;</li>
+                            <li>• Há litígio sobre partilha;</li>
+                            <li>• Existe testamento que exige cumprimento judicial.</li>
+                        </ul>
+                    </div>
+
+                    <p class="text-stone-600 text-sm mt-6">
+                        É conduzido perante o <strong>Poder Judiciário</strong>, com acompanhamento 
+                        processual técnico e estratégia jurídica adequada.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Por que assessoria -->
+    <section class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="text-3xl font-serif text-marrom mb-8 text-center">Por que fazer com assessoria especializada?</h2>
+            
+            <p class="text-stone-700 text-center mb-10 text-lg">
+                Inventário não é apenas dividir bens. <strong>É:</strong>
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-4 mb-12">
+                <div class="flex items-start gap-3 p-4">
+                    <span class="text-marrom font-bold">✓</span>
+                    <p class="text-stone-700 text-sm">Analisar impacto tributário;</p>
+                </div>
+                <div class="flex items-start gap-3 p-4">
+                    <span class="text-marrom font-bold">✓</span>
+                    <p class="text-stone-700 text-sm">Avaliar riscos sucessórios;</p>
+                </div>
+                <div class="flex items-start gap-3 p-4">
+                    <span class="text-marrom font-bold">✓</span>
+                    <p class="text-stone-700 text-sm">Organizar participações societárias;</p>
+                </div>
+                <div class="flex items-start gap-3 p-4">
+                    <span class="text-marrom font-bold">✓</span>
+                    <p class="text-stone-700 text-sm">Evitar conflitos familiares;</p>
+                </div>
+                <div class="flex items-start gap-3 p-4">
+                    <span class="text-marrom font-bold">✓</span>
+                    <p class="text-stone-700 text-sm">Proteger patrimônio empresarial;</p>
+                </div>
+                <div class="flex items-start gap-3 p-4">
+                    <span class="text-marrom font-bold">✓</span>
+                    <p class="text-stone-700 text-sm">Planejar a sucessão de forma estruturada.</p>
+                </div>
+            </div>
+
+            <div class="bg-red-50 border border-red-200 rounded-lg p-8">
+                <h3 class="text-red-800 font-semibold mb-4 text-center">Uma condução inadequada pode gerar:</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="flex items-center gap-2 text-red-700 text-sm">
+                        <span>•</span> Pagamento indevido de imposto;
+                    </div>
+                    <div class="flex items-center gap-2 text-red-700 text-sm">
+                        <span>•</span> Litígios prolongados;
+                    </div>
+                    <div class="flex items-center gap-2 text-red-700 text-sm">
+                        <span>•</span> Perda de controle societário;
+                    </div>
+                    <div class="flex items-center gap-2 text-red-700 text-sm">
+                        <span>•</span> Bloqueios judiciais.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Escritório -->
+    <section class="py-16 bg-creme">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="logo-sigla mx-auto mb-6">
+                <span>JRG</span>
+            </div>
+            <h2 class="text-3xl font-serif text-marrom mb-6">Jacob Ribeiro <em class="text-dourado not-italic">e</em> Gaglianone Advogados Associados</h2>
+            <div class="linha-dourada mx-auto mb-8"></div>
+            
+            <p class="text-stone-600 mb-8">
+                Fundado em <strong>2001</strong>, atua com foco em:
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-3 mb-10">
+                <span class="bg-white px-4 py-2 rounded-full text-sm text-marrom border border-marrom/20">Direito sucessório</span>
+                <span class="bg-white px-4 py-2 rounded-full text-sm text-marrom border border-marrom/20">Estruturação patrimonial</span>
+                <span class="bg-white px-4 py-2 rounded-full text-sm text-marrom border border-marrom/20">Planejamento empresarial</span>
+                <span class="bg-white px-4 py-2 rounded-full text-sm text-marrom border border-marrom/20">Inventários judiciais e extrajudiciais</span>
+                <span class="bg-white px-4 py-2 rounded-full text-sm text-marrom border border-marrom/20">Regularização de patrimônio no Rio de Janeiro</span>
+            </div>
+
+            <div class="bg-marrom text-white rounded-lg p-8">
+                <p class="text-lg font-serif mb-4">
+                    Nossa atuação combina <em class="text-dourado">técnica jurídica</em>, 
+                    <em class="text-dourado">estratégia patrimonial</em> e 
+                    <em class="text-dourado">visão preventiva</em>.
+                </p>
+                <p class="text-white/80 text-sm">
+                    Não tratamos inventário como simples formalidade cartorária.<br>
+                    <strong>Tratamos como decisão estratégica sobre patrimônio familiar.</strong>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="py-16 bg-white border-t border-stone-200">
+        <div class="max-w-3xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-serif text-marrom mb-6">Quanto antes iniciar, menor o custo e menor o risco.</h2>
+            
+            <p class="text-stone-600 mb-8">
+                Se existe patrimônio a regularizar, <strong>o tempo não joga a favor.</strong>
+            </p>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-10 text-left">
+                <div class="flex items-center gap-2 text-sm text-marrom">
+                    <span class="text-green-600 font-bold">✔</span> Evitar multa;
+                </div>
+                <div class="flex items-center gap-2 text-sm text-marrom">
+                    <span class="text-green-600 font-bold">✔</span> Evitar conflitos;
+                </div>
+                <div class="flex items-center gap-2 text-sm text-marrom">
+                    <span class="text-green-600 font-bold">✔</span> Evitar bloqueios;
+                </div>
+                <div class="flex items-center gap-2 text-sm text-marrom">
+                    <span class="text-green-600 font-bold">✔</span> Preservar valor patrimonial;
+                </div>
+                <div class="flex items-center gap-2 text-sm text-marrom md:col-span-2">
+                    <span class="text-green-600 font-bold">✔</span> Garantir segurança jurídica para a família.
+                </div>
+            </div>
+
+            <div class="bg-creme rounded-lg p-8 mb-10">
+                <h3 class="text-xl font-serif text-marrom mb-4">Agende uma análise do seu caso.</h3>
+                <p class="text-stone-600 text-sm mb-6">Nossa equipe avaliará:</p>
+                <div class="grid md:grid-cols-2 gap-3 text-left text-sm text-stone-700 mb-6">
+                    <div class="flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 bg-marrom rounded-full"></span>
+                        Situação dos bens;
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 bg-marrom rounded-full"></span>
+                        Risco tributário;
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 bg-marrom rounded-full"></span>
+                        Modalidade adequada (judicial ou extrajudicial);
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 bg-marrom rounded-full"></span>
+                        Estrutura mais segura para a família.
+                    </div>
+                </div>
+                
+                <div class="bg-marrom text-white rounded-lg p-6 mb-6">
+                    <p class="font-serif text-lg mb-2">
+                        Inventário não é apenas uma obrigação legal.
+                    </p>
+                    <p class="text-dourado font-serif text-xl">
+                        É proteção patrimonial.
+                    </p>
+                </div>
+
+                <p class="text-stone-600 text-sm mb-6">
+                    Entre em contato e inicie o procedimento com <strong>segurança técnica e estratégia.</strong>
+                </p>
+
+                <a href="https://wa.me/5521984892063" target="_blank" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 transition-colors w-full md:w-auto">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                    Falar pelo WhatsApp (21) 98489-2063
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Holding - Dra. Glaucia -->
+    <section class="py-16 bg-creme border-t border-stone-200">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <p class="text-marrom-claro text-sm tracking-widest uppercase mb-4">Planejamento Patrimonial</p>
+                    <h2 class="text-4xl font-serif text-marrom mb-6">
+                        Reorganização Patrimonial <br>
+                        <em class="text-marrom-claro">Inteligente</em>
+                    </h2>
+                    <div class="linha-dourada mb-6"></div>
+                    <p class="text-stone-600 leading-relaxed mb-6">
+                        Além do inventário, oferecemos assessoria completa em <strong>holding patrimonial</strong> 
+                        e <strong>planejamento sucessório</strong> para famílias e empresários que desejam 
+                        proteger seu patrimônio e garantir uma transmissão ordenada entre gerações.
+                    </p>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-sm mb-6">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-14 h-14 bg-marrom/10 rounded-full flex items-center justify-center text-marrom font-serif font-bold text-xl">
+                                GJ
+                            </div>
+                            <div>
+                                <h4 class="font-serif text-xl text-marrom">Dra. Gláucia Jacob</h4>
+                                <p class="text-marrom-claro text-sm">Especialista em Direito Societário</p>
+                            </div>
+                        </div>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            Especialista em estruturação societária e proteção patrimonial. Atua na constituição 
+                            de holdings familiares e planejamento sucessório há mais de 30 anos com famílias e 
+                            empresários em todo o Brasil.
+                        </p>
+                    </div>
+                    
+                    <a href="https://wa.me/5521984892063?text=Olá,%20gostaria%20de%20informações%20sobre%20holding%20patrimonial%20com%20a%20Dra.%20Gláucia" target="_blank" class="inline-flex items-center gap-2 text-marrom font-semibold hover:text-marrom-claro transition-colors">
+                        Falar com a Dra. Gláucia sobre Holding
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </a>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="destaque-tributario rounded-lg p-8 text-white shadow-xl">
+                        <h4 class="font-serif text-2xl mb-4 text-bege">Redução Tributária Legal</h4>
+                        <p class="text-white/90 text-sm leading-relaxed mb-6">
+                            Existe uma forma legal e comprovada de equalizar a carga tributária na transmissão 
+                            de bens. Quando você migra seus imóveis para uma estrutura adequada, a tributação 
+                            pode cair significativamente.
+                        </p>
+                        <div class="flex items-center justify-between bg-white/10 rounded-lg p-4">
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-bege">44%</div>
+                                <div class="text-xs text-white/70">Tributação comum</div>
+                            </div>
+                            <div class="text-2xl text-bege">→</div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-bege">18-19%</div>
+                                <div class="text-xs text-white/70">Com estruturação</div>
+                            </div>
+                        </div>
+                        <p class="text-white/80 text-xs mt-4 italic">
+                            Isso não é evasão fiscal. É o que a própria legislação permite.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-dourado">
+                        <h4 class="font-semibold text-marrom mb-2">Proteção Patrimonial</h4>
+                        <p class="text-stone-600 text-sm">Separação entre patrimônio pessoal e empresarial, protegendo bens da família.</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-dourado">
+                        <h4 class="font-semibold text-marrom mb-2">Planejamento Sucessório</h4>
+                        <p class="text-stone-600 text-sm">Transmissão ordenada do patrimônio, evitando inventário judicial e conflitos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-marrom text-white/70 py-10 text-sm">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="flex items-center justify-center gap-3 mb-4">
+                <div class="w-8 h-8 bg-white/10 rounded flex items-center justify-center">
+                    <span class="font-serif text-bege text-sm">JRG</span>
+                </div>
+                <div>
+                    <div class="font-serif text-white text-sm tracking-wide">Jacob Ribeiro <em class="text-dourado not-italic">e</em> Gaglianone</div>
+                </div>
+            </div>
+            <p class="mb-2">Av. das Américas, 500, Bloco 02, Sala 220 - Shopping Downtown - Barra da Tijuca, RJ</p>
+            <p class="text-dourado">WhatsApp: (21) 98489-2063 | jrg@jrg.adv.br</p>
+        </div>
+    </footer>
+
+</body>
+</html>
